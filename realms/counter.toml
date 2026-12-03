@@ -1,0 +1,4 @@
+# r/demo/counter
+[[call]]
+func = "Increment"
+repeat = 20

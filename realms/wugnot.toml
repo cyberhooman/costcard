@@ -1,0 +1,10 @@
+# r/gnoland/wugnot: wrap and unwrap GNOT
+[[call]]
+func = "Deposit"
+send = "1000000ugnot"
+repeat = 20
+
+[[call]]
+func = "Withdraw"
+args = ["1000"]
+repeat = 20

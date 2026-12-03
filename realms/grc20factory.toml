@@ -1,0 +1,10 @@
+# r/demo/defi/grc20factory: anyone launches a token
+[[call]]
+func = "New"
+args = ["Token {i}", "TK{i}", "4", "1000000", "1000"]
+repeat = 20
+
+[[call]]
+func = "Faucet"
+args = ["TK1"]
+repeat = 20

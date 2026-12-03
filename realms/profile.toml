@@ -1,0 +1,10 @@
+# r/demo/profile: one user edits the same field, then adds new fields
+[[call]]
+func = "SetStringField"
+args = ["Bio", "Trader and builder from Tangerang"]
+repeat = 20
+
+[[call]]
+func = "SetStringField"
+args = ["Link{i}", "https://example.com"]
+repeat = 20

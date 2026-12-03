@@ -1,0 +1,9 @@
+# r/demo/defi/foo20: a GRC20 token
+[[call]]
+func = "Faucet"
+repeat = 20
+
+[[call]]
+func = "Transfer"
+args = ["g1us8428u2a5satrlxzagqqa5m6vmuze025anjlj", "1"]
+repeat = 20

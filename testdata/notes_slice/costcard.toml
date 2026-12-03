@@ -1,0 +1,4 @@
+[[call]]
+func = "AddNote"
+args = ["same text"]
+repeat = 30

@@ -1,0 +1,44 @@
+name: Cost card for Gno realms
+description: On every pull request, comment what each realm call costs in gas and storage deposit, and what the PR changed.
+branding:
+  icon: dollar-sign
+  color: green
+inputs:
+  realm:
+    description: Folder of the realm, the one with gnomod.toml
+    default: .
+  scenario:
+    description: Scenario file. Default is costcard.toml in the realm folder
+    default: ''
+  gno-ref:
+    description: gnolang/gno commit that runs the node and provides the stdlibs and examples
+    default: 9b8e170b48c07a00854daad5cfe54acf35040c0f
+  token:
+    description: Token used to post the comment
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v5
+      with:
+        go-version-file: ${{ github.action_path }}/go.mod
+        cache-dependency-path: ${{ github.action_path }}/go.sum
+    - name: Fetch gno
+      shell: bash
+      run: |
+        git init -q "$RUNNER_TEMP/gno"
+        git -C "$RUNNER_TEMP/gno" fetch -q --depth 1 https://github.com/gnolang/gno "${{ inputs.gno-ref }}"
+        git -C "$RUNNER_TEMP/gno" checkout -q FETCH_HEAD
+    - name: Build costcard
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: CGO_ENABLED=0 go build -o "$RUNNER_TEMP/costcard" .
+    - name: Measure and comment
+      shell: bash
+      env:
+        REALM: ${{ inputs.realm }}
+        SCENARIO: ${{ inputs.scenario }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR: ${{ github.event.pull_request.number }}
+        GH_TOKEN: ${{ inputs.token }}
+      run: bash "${{ github.action_path }}/action.sh"
