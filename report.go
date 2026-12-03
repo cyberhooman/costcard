@@ -76,8 +76,12 @@ func markdown(rep Report) string {
 func rows(rep Report) string {
 	var b strings.Builder
 	for _, r := range rep.Results {
+		g := growth(r.Gas)
+		if g*10000 < float64(r.Gas[0]) { // under 0.01% a call, or falling: flat
+			g = 0
+		}
 		fmt.Fprintf(&b, "%s|%d|%d|%d|%.0f|%.0f|%.0f\n",
-			strings.ReplaceAll(label(r), "|", "/"), len(r.Gas), r.Gas[0], r.Gas[len(r.Gas)-1], growth(r.Gas), later(r.Bytes), later(r.Ugnot))
+			strings.ReplaceAll(label(r), "|", "/"), len(r.Gas), r.Gas[0], r.Gas[len(r.Gas)-1], g, later(r.Bytes), later(r.Ugnot))
 	}
 	return strings.TrimSuffix(b.String(), "\n")
 }
