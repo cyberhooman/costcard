@@ -1,7 +1,7 @@
 # r/demo/profile: one user edits the same field, then adds new fields
 [[call]]
 func = "SetStringField"
-args = ["Bio", "Trader and builder from Tangerang"]
+args = ["Bio", "I build realms on gno.land"]
 repeat = 20
 
 [[call]]
