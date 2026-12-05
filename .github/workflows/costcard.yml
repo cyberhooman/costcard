@@ -1,5 +1,5 @@
 # Demo: the Action on this repo's own example realm.
-# In your repo, use cyberhooman/costcard@main instead of ./
+# The same lines work in any repo with a costcard.toml next to the realm.
 name: costcard
 on:
   pull_request:
@@ -12,9 +12,9 @@ jobs:
   cost:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: ./
+      - uses: cyberhooman/costcard@main
         with:
           realm: examples/guestbook
