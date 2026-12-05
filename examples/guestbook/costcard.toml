@@ -1,0 +1,5 @@
+# What a visitor does: sign the guestbook. 30 signatures show how the cost grows.
+[[call]]
+func = "Sign"
+args = ["Nice realm, see you on mainnet"]
+repeat = 30
