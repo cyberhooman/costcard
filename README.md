@@ -102,7 +102,7 @@ None of this is a bug. A profile that grows with every field is fine. But a user
 
 1. Open the [registry on Onyx](https://onyx.testnets.gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard) and click any realm.
 2. Open [PR #1](https://github.com/cyberhooman/costcard/pull/1) and read the bot comment, then the files changed.
-3. Look at the [Action run](https://github.com/cyberhooman/costcard/actions/runs/47516675671). It took 69 seconds, including fetching gno and building.
+3. Look at the [Action run](https://github.com/cyberhooman/costcard/actions/runs/47518719099). It took 74 seconds, including fetching gno and building.
 
 To use it on your own realm, add a `costcard.toml` next to your gnomod.toml and this workflow:
 
