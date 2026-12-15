@@ -4,7 +4,7 @@ Mira is about to merge a pull request that moves her guestbook realm from a slic
 
 ![The costcard comment on a real pull request: first call +81.7% gas, deposit per signature 0.0092 to 0.2025 GNOT](docs/shots/cover.png)
 
-costcard measures what each function of a Gno realm costs to call. Gas, storage bytes, the GNOT deposit, and how fast the gas climbs as the realm fills up. It runs as a CLI and as a GitHub Action that comments the change on every pull request. A realm on the Onyx testnet stores the published cards, so anyone can look up what a call costs before they sign it.
+costcard measures what each function of a Gno realm costs to call. Gas, storage bytes, the GNOT deposit, and how fast the gas climbs as the realm fills up. It runs as a CLI and as a GitHub Action that comments the change on every pull request. A realm on Gno.land mainnet stores the published cards, so anyone can look up what a call costs before they sign it.
 
 Measured, not estimated. costcard runs your calls on a real gno.land node and reads what the VM charged.
 
@@ -62,7 +62,7 @@ repeat = 30
 
 ![The registry realm on Onyx testnet lists every published card](docs/shots/onyx-index.png)
 
-The registry realm lives at [gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard](https://onyx.testnets.gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard) on Onyx. It does three things.
+The registry realm lives at [gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard](https://gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard) on Gno.land mainnet (chain gnoland-1). The first copy, from 3 Dec, is still on the [Onyx testnet](https://onyx.testnets.gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard). It does three things.
 
 - `Publish(target, gno, rows)` stores a card. Each publisher keeps one card per realm, so nobody can overwrite someone else's numbers.
 - `Render` shows the index, and `costcard:<realm path>` shows one card, with a column that says after how many calls the gas doubles at the measured rate.
@@ -70,10 +70,10 @@ The registry realm lives at [gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467
 
 ![The card for grc20factory: launching a token locks about 1 GNOT](docs/shots/onyx-card.png)
 
-A real lookup against Onyx:
+A real lookup against mainnet:
 
 ```
-$ gnokey query vm/qeval -remote https://rpc.onyx.testnets.gno.land:443 \
+$ gnokey query vm/qeval -remote https://rpc.gno.land:443 \
     -data 'gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard.Lookup("gno.land/r/demo/defi/grc20factory", "New")'
 data: (11196114 int64)
 (1006547 int64)
@@ -100,7 +100,7 @@ None of this is a bug. A profile that grows with every field is fine. But a user
 
 ## Try it in one minute
 
-1. Open the [registry on Onyx](https://onyx.testnets.gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard) and click any realm.
+1. Open the [registry on mainnet](https://gno.land/r/g18mljgfdlfumsm8ac0dnuxkst6t0g300nlae467/costcard) and click any realm.
 2. Open [PR #1](https://github.com/cyberhooman/costcard/pull/1) and read the bot comment, then the files changed.
 3. Look at the [Action run](https://github.com/cyberhooman/costcard/actions/runs/47518719099). It took 74 seconds, including fetching gno and building.
 
@@ -140,14 +140,14 @@ costcard rows head.json     # the rows argument for Publish
 
 - The gno.land integration node and gnoclient run every measured call. This is the core of the tool, not a side part.
 - The VM's own gas meter and its storage deposit events are the numbers. Nothing is guessed from the source.
-- The registry is a realm on Onyx, built on avl.Tree, with Render for gnoweb and Lookup for vm/qeval.
+- The registry is a realm on Gno.land mainnet (and on Onyx before that), built on avl.Tree, with Render for gnoweb and Lookup for vm/qeval.
 - The Action pins a gno commit, so a PR is always measured against the same VM.
 
 ## What went wrong and what I fixed
 
 - I started out sure that avl.Tree would be flat and the slice would climb. At 30 calls it is the other way round. I changed the page to show what I measured and dropped the claim.
 - On Windows, gno test only resolved imports when the package sat inside the gno examples folder. I test the realm there and copy it back.
-- Onyx parks a new package until it is enabled, a few blocks later. My first calls failed with "unexpected node with location". Waiting fixed it.
+- Onyx parks a new package until it is enabled, a few blocks later. My first calls failed with "unexpected node with location". Waiting fixed it. Mainnet does the same but slower: deployed 15 Dec at block 2,299,770, enabled by the approvers about an hour later.
 - boards2 was going to be one of the five realms, but CreateBoard needs the owner role, so I swapped in wugnot.
 - "Gas doubles after" is a straight line from the calls measured. The card says that under the table.
 
