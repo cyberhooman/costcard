@@ -1,15 +1,26 @@
 package guestbook
 
-import "strings"
+import (
+	"strconv"
 
-var entries []string
+	"gno.land/p/nt/avl/v0"
+)
+
+// Each message is its own tree node, so signing should not reload the whole book.
+var entries avl.Tree // number -> message
 
 // Sign adds one message to the guestbook and returns its number.
 func Sign(_ realm, msg string) int {
-	entries = append(entries, msg)
-	return len(entries)
+	id := entries.Size() + 1
+	entries.Set(strconv.Itoa(id), msg)
+	return id
 }
 
 func Render(_ string) string {
-	return "# Guestbook\n\n" + strings.Join(entries, "\n\n")
+	out := "# Guestbook\n\n"
+	entries.Iterate("", "", func(_ string, v any) bool {
+		out += v.(string) + "\n\n"
+		return false
+	})
+	return out
 }
